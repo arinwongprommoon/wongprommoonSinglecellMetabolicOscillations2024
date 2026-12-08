@@ -365,8 +365,6 @@ class Yeast8Model:
 
         for x_index, exch1_flux in enumerate(exch1_fluxes):
             for y_index, exch2_flux in enumerate(exch2_fluxes):
-                # model_working = self.model_saved.copy()
-                model_working = self.model_saved
                 if logging:
                     print(f"x = {exch1_flux}, y = {exch2_flux}:")
                 model_working = self.model_saved.copy()
