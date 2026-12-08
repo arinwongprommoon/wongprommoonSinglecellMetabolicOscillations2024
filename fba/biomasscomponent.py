@@ -48,9 +48,7 @@ class BiomassComponent:
 
     def get_est_time(self):
         """Estimate doubling time based on growth rate"""
-        self.est_time = (self.molecular_mass / MW_BIOMASS) * (
-            np.log(2) / self.ablated_flux
-        )
+        self.est_time = 1 / self.ablated_flux
 
 
 Lipids = BiomassComponent(

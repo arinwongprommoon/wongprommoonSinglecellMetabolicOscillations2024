@@ -158,9 +158,7 @@ class Yeast8Model:
         proteins, carbohydrates, DNA, RNA, and also cofactors & ions) that have
         pseudoreactions associated with the 'Growth' subsystem, in turn. This
         means changing the stoichiometric matrix. In each round, the model is
-        simulated and the flux is recorded. Doubling time is computed, taking
-        into account the mass fraction of each biomass component -- i.e. if the
-        component is a smaller fraction of the cell, it takes less time.
+        simulated and the flux is recorded.
 
         Parameters
         ----------
@@ -218,7 +216,7 @@ class Yeast8Model:
         self.ablation_enzyme_fluxes["original"] = fba_solution.fluxes.loc[
             fba_solution.fluxes.index.str.startswith("draw_prot")
         ]
-        original_est_time = np.log(2) / original_flux
+        original_est_time = 1 / original_flux
         # ABLATED
         # Set up lists
         all_metabolite_ids = [
@@ -297,8 +295,7 @@ class Yeast8Model:
             # proportional to mass fraction
             "proportional_est_time": [original_est_time]
             + [
-                (biomass_component.molecular_mass / MW_BIOMASS)
-                * (np.log(2) / original_flux)
+                (biomass_component.molecular_mass / MW_BIOMASS) * (1 / original_flux)
                 for biomass_component in self.biomass_component_list
             ],
         }

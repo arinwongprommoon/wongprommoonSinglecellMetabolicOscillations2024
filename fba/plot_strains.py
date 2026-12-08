@@ -19,7 +19,7 @@ ymodel_keys = ablation_results.keys()
 # Construct data structures for bar plots
 # Hard-coding positions because honestly, it is easier.
 est_times = ablation_results.iloc[1:, 2].to_list()
-Tpar = ablation_results.iloc[2, 3]
+Tpar = ablation_results.iloc[0, 3]
 
 # Draw
 # Set plot parameters
