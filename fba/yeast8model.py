@@ -5,6 +5,7 @@ import os
 import cobra
 import numpy as np
 import pandas as pd
+from datetime import datetime, timezone
 from wrapt_timeout_decorator import *
 
 from constants import (
@@ -301,7 +302,7 @@ class Yeast8Model:
         }
         return pd.DataFrame(data=d)
 
-    def ablation_grid(self, exch_rate_dict):
+    def ablation_grid(self, exch_rate_dict, logging=False):
         """Array of ablation DataFrames from varying two exchange reactions
 
         Parameters
@@ -400,5 +401,10 @@ class Yeast8Model:
 
                 ablation_result = self.ablate(input_model=model_working)
                 ablation_result_array[x_index, y_index] = ablation_result
+                if logging:
+                    timestamp = str(datetime.now(timezone.utc))
+                    print(
+                        f"x = {exch1_fluxes}, y = {exch2_fluxes}: ablation results stored at {timestamp}"
+                    )
 
         return ablation_result_array
