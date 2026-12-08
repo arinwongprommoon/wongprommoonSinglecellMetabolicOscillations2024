@@ -367,6 +367,10 @@ class Yeast8Model:
             for y_index, exch2_flux in enumerate(exch2_fluxes):
                 # model_working = self.model_saved.copy()
                 model_working = self.model_saved
+                if logging:
+                    print(f"x = {exch1_flux}, y = {exch2_flux}:")
+                model_working = self.model_saved.copy()
+                # model_working = self.model_saved
                 # block glucose
                 model_working.reactions.get_by_id("r_1714").bounds = (0, 0)
                 try:
@@ -403,8 +407,6 @@ class Yeast8Model:
                 ablation_result_array[x_index, y_index] = ablation_result
                 if logging:
                     timestamp = str(datetime.now(timezone.utc))
-                    print(
-                        f"x = {exch1_flux}, y = {exch2_flux}: ablation results stored at {timestamp}"
-                    )
+                    print(f"- ablation results stored at {timestamp}")
 
         return ablation_result_array
