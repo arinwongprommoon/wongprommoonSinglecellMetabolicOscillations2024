@@ -404,7 +404,7 @@ class Yeast8Model:
                 if logging:
                     timestamp = str(datetime.now(timezone.utc))
                     print(
-                        f"x = {exch1_fluxes}, y = {exch2_fluxes}: ablation results stored at {timestamp}"
+                        f"x = {exch1_flux}, y = {exch2_flux}: ablation results stored at {timestamp}"
                     )
 
         return ablation_result_array
