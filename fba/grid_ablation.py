@@ -21,7 +21,7 @@ exch_rate_dict = {
     "r_1714": np.linspace(0, 2 * 8.6869, 32),  # glucose
     "r_1654": np.linspace(0, 2 * 1.4848, 32),  # ammonium
 }
-ablation_result_array = wt_ec.ablation_grid(exch_rate_dict)
+ablation_result_array = wt_ec.ablation_grid(exch_rate_dict, logging=True)
 # Dump data
 with open("ec_grid_glc_amm.pkl", "wb") as handle:
     pickle.dump(ablation_result_array, handle, protocol=pickle.HIGHEST_PROTOCOL)
@@ -31,7 +31,7 @@ exch_rate_dict = {
     "r_2033": np.linspace(0, 2 * 4.4444, 32),  # pyruvate
     "r_1654": np.linspace(0, 2 * 1.0, 32),  # ammonium
 }
-ablation_result_array = wt_ec.ablation_grid(exch_rate_dict)
+ablation_result_array = wt_ec.ablation_grid(exch_rate_dict, logging=True)
 # Dump data
 with open("ec_grid_pyr_amm.pkl", "wb") as handle:
     pickle.dump(ablation_result_array, handle, protocol=pickle.HIGHEST_PROTOCOL)
