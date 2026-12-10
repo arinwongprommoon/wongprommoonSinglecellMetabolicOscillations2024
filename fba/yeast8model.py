@@ -186,6 +186,10 @@ class Yeast8Model:
             # Copy model -- needed to restore the un-ablated model to work with
             # in successive loops
             model_working = self.model.copy()
+            # Force a cold start before each solve to prevent solver from
+            # hanging across multiple solves -- this is a bigger problem in
+            # grid_ablation()
+            model_working.solver.configuration.presolve = True
         else:
             model_working = input_model
 
@@ -246,6 +250,7 @@ class Yeast8Model:
             ]
             to_ablate_dict = dict(zip(to_ablate_keys, [-1] * len(to_ablate_keys)))
 
+            model_working.solver.configuration.presolve = True
             # ablate metabolites from biomass reaction
             # model_working = self.model.copy()
             model_working.reactions.get_by_id(self.biomass_id).subtract_metabolites(
