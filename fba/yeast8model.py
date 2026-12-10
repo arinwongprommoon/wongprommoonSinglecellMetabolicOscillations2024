@@ -242,6 +242,7 @@ class Yeast8Model:
             to_ablate_dict = dict(zip(to_ablate_keys, [-1] * len(to_ablate_keys)))
 
             # ablate metabolites from biomass reaction
+            model_working = self.model.copy()
             model_working.reactions.get_by_id(self.biomass_id).subtract_metabolites(
                 to_ablate_dict
             )
