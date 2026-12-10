@@ -230,6 +230,11 @@ class Yeast8Model:
         ]
         all_pseudoreaction_ids.append(("biomass", BIOMASS_ID))
         all_pseudoreaction_ids.append(("objective", self.growth_id))
+
+        # Store biomass reaction stoichiometry so coefficients can be restored
+        # exactly in each loop, preventing biomass coefficient drift
+        biomass_rxn = model_working.reactions.get_by_id(self.biomass_id)
+        original_coeffs = dict(biomass_rxn.metabolites)
         # Loop
         for biomass_component in self.biomass_component_list:
             # boilerplate: lookup
@@ -242,7 +247,7 @@ class Yeast8Model:
             to_ablate_dict = dict(zip(to_ablate_keys, [-1] * len(to_ablate_keys)))
 
             # ablate metabolites from biomass reaction
-            model_working = self.model.copy()
+            # model_working = self.model.copy()
             model_working.reactions.get_by_id(self.biomass_id).subtract_metabolites(
                 to_ablate_dict
             )
@@ -270,8 +275,14 @@ class Yeast8Model:
             # restore metabolites after ablation
             # Using this rather than defining a variable to restore values to
             # because keys of metabolites dict are objects with addresses.
+            # model_working.reactions.get_by_id(self.biomass_id).add_metabolites(
+            #     to_ablate_dict
+            # )
             model_working.reactions.get_by_id(self.biomass_id).add_metabolites(
-                to_ablate_dict
+                # combine=False so that coefficients are replaced with exactly
+                # the saved values
+                original_coeffs,
+                combine=False,
             )
         # construct output dataframe
         d = {
